@@ -1,38 +1,623 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
 }
 
-.App-logo {
-  height: 40vmin;
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(223, 206, 159, 0.08), transparent 38%),
+    radial-gradient(
+      circle at bottom right,
+      rgba(232, 220, 196, 0.05),
+      transparent 32%
+    ),
+    #080808;
+  color: #e8dcc4;
+  font-family: "Montserrat", Inter, "SF Pro Display", "Segoe UI", sans-serif;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(223, 206, 159, 0.55),
+    rgba(232, 220, 196, 0.28)
+  );
+  border: 2px solid #080808;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(223, 206, 159, 0.82),
+    rgba(232, 220, 196, 0.46)
+  );
+}
+
+::-webkit-scrollbar-corner {
+  background: #080808;
+}
+
+.App {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  color: #e8dcc4;
+}
+
+.RippleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
   min-height: 100vh;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(0.75rem, 2vw, 2rem);
+}
+
+.app-column-center {
+  width: 100%;
+  max-width: 60vw;
+  min-height: calc(100vh - 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.app-column {
+  min-width: 0;
+}
+
+.content-panel,
+.home-panel,
+.projects-panel,
+.contacts-panel,
+.table-tennis-panel {
+  width: 100%;
+  margin-right: auto;
+  border: 1px solid rgba(232, 220, 196, 0.08);
+  background: rgba(10, 10, 10, 0.24);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+  border-radius: 2rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+
+.content-eyebrow,
+.home-eyebrow,
+.projects-eyebrow,
+.projects-meta,
+.contacts-eyebrow,
+.table-tennis-eyebrow {
+  margin: 0;
+  color: rgba(232, 220, 196, 0.72);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.content-panel h2,
+.home-title,
+.projects-title,
+.contacts-title,
+.table-tennis-title {
+  margin: 0;
+  color: #f3e8c9;
+  font-family: Inter, "SF Pro Display", "Segoe UI", sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.content-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: clamp(24rem, 72vh, 54rem);
+}
+
+.content-panel h2 {
+  max-width: 12ch;
+  font-size: clamp(2rem, 4vw, 4.4rem);
+}
+
+.content-description,
+.home-bio,
+.projects-intro,
+.contacts-intro,
+.table-tennis-intro,
+.content-details {
+  color: rgba(232, 220, 196, 0.86);
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.content-description,
+.home-bio,
+.projects-intro,
+.contacts-intro,
+.table-tennis-intro {
+  margin: 0;
+}
+
+.content-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(223, 206, 159, 0.65),
+    rgba(232, 220, 196, 0.08)
+  );
+}
+
+.content-details {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.content-details li::marker {
+  color: #dfce9f;
+}
+
+.home-panel {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1rem;
+  min-height: clamp(24rem, 72vh, 54rem);
 }
 
-.App-link {
-  color: #61dafb;
+.home-title {
+  max-width: 12ch;
+  font-size: clamp(2rem, 4vw, 4.4rem);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.home-bio {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.projects-panel,
+.contacts-panel,
+.table-tennis-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: clamp(24rem, 72vh, 54rem);
+}
+
+.projects-panel,
+.table-tennis-panel {
+  max-height: calc(100vh - 8.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.projects-panel::after,
+.contacts-panel::after,
+.table-tennis-panel::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(223, 206, 159, 0.96),
+    rgba(223, 206, 159, 0.18)
+  );
+}
+
+.projects-title,
+.contacts-title,
+.table-tennis-title {
+  max-width: 14ch;
+  font-size: clamp(2rem, 4vw, 4.4rem);
+}
+
+.projects-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.projects-item-wrap {
+  min-width: 0;
+}
+
+.projects-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 220, 196, 0.1);
+}
+
+.projects-item:hover {
+  background: rgba(223, 206, 159, 0.04);
+}
+
+.projects-item-index {
+  color: rgba(223, 206, 159, 0.7);
+  font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.projects-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.projects-item-body strong {
+  color: #f3e8c9;
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.projects-item-body span {
+  color: rgba(232, 220, 196, 0.8);
+  font-size: clamp(0.92rem, 1vw, 1rem);
+  line-height: 1.5;
+}
+
+.projects-item-tag {
+  color: rgba(232, 220, 196, 0.65);
+  font-size: clamp(0.72rem, 0.9vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.projects-detail {
+  gap: 0.9rem;
+}
+
+.projects-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.projects-detail-grid article {
+  padding: 1rem;
+  border: 1px solid rgba(232, 220, 196, 0.08);
+  border-radius: 1.25rem;
+  background: rgba(232, 220, 196, 0.03);
+}
+
+.projects-detail-grid span {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: rgba(232, 220, 196, 0.6);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.projects-detail-grid p {
+  margin: 0;
+  color: rgba(232, 220, 196, 0.86);
+  font-size: clamp(0.95rem, 1vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.projects-back-link {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.85rem 1.1rem;
+  border-radius: 999px;
+  color: #e8dcc4;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(232, 220, 196, 0.12);
+  background: rgba(232, 220, 196, 0.04);
+}
+
+.projects-back-link:hover {
+  color: #f3e8c9;
+  background: rgba(223, 206, 159, 0.08);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  min-height: 6rem;
+  border: 1px solid rgba(223, 206, 159, 0.16);
+  border-radius: 1.35rem;
+  background: rgba(232, 220, 196, 0.03);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact-card:hover,
+.contact-card:active {
+  transform: translateY(-2px);
+  border-color: rgba(223, 206, 159, 0.86);
+  background: rgba(223, 206, 159, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(223, 206, 159, 0.18),
+    0 18px 32px rgba(0, 0, 0, 0.26);
+}
+
+.contact-card:focus-visible {
+  outline: 2px solid #dfce9f;
+  outline-offset: 3px;
+}
+
+.contact-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  color: #dfce9f;
+  background: rgba(223, 206, 159, 0.08);
+}
+
+.contact-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.contact-card-copy strong {
+  color: #f3e8c9;
+  font-size: clamp(1rem, 1.2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.contact-card-copy span {
+  color: rgba(232, 220, 196, 0.76);
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.table-tennis-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.table-tennis-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 0 1rem 1rem;
+  border-left: 1px solid rgba(223, 206, 159, 0.85);
+  background: linear-gradient(
+    90deg,
+    rgba(223, 206, 159, 0.05),
+    transparent 72%
+  );
+}
+
+.table-tennis-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+}
+
+.table-tennis-item-title {
+  color: #f3e8c9;
+  font-size: clamp(1.05rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.table-tennis-item-line {
+  flex: 1 1 6rem;
+  min-width: 2rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(223, 206, 159, 0.9),
+    rgba(223, 206, 159, 0.08)
+  );
+}
+
+.table-tennis-item-result {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: rgba(232, 220, 196, 0.86);
+  font-size: clamp(0.94rem, 1vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.table-tennis-item-result::before {
+  flex: 0 0 auto;
+  color: rgba(223, 206, 159, 0.72);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.table-tennis-link {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.85rem 1.1rem;
+  border-radius: 999px;
+  color: #080808;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #dfce9f, #e8dcc4);
+}
+
+.table-tennis-link:hover {
+  color: #080808;
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow: auto;
   }
-  to {
-    transform: rotate(360deg);
+
+  .App {
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0.75rem;
+  }
+
+  .app-column-center {
+    max-width: none;
+    min-height: auto;
+    width: 100%;
+  }
+
+  .content-panel,
+  .home-panel,
+  .projects-panel,
+  .contacts-panel,
+  .table-tennis-panel {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .projects-panel,
+  .table-tennis-panel {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .contacts-grid,
+  .projects-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-panel::after,
+  .contacts-panel::after,
+  .table-tennis-panel::after {
+    top: auto;
+    right: 1.25rem;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    width: auto;
+    height: 1px;
+  }
+
+  .projects-item {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding-right: 0;
+  }
+
+  .projects-item-tag {
+    text-align: left;
+  }
+
+  .table-tennis-item {
+    padding-left: 0.85rem;
+  }
+
+  .table-tennis-item-line {
+    flex-basis: 3rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .app-shell {
+    gap: clamp(1.25rem, 2vw, 2rem);
+    padding: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .app-column-center {
+    width: min(60vw, 72rem);
+    min-height: calc(100vh - 7rem);
+  }
+
+  .projects-panel,
+  .table-tennis-panel {
+    max-height: calc(100vh - 8.5rem);
   }
 }
