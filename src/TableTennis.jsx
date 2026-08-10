@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import './App.css';
 
 const achievements = [
@@ -54,7 +53,7 @@ export default function TableTennis() {
             </div>
             <ul>
             {achievement.results.map((award) => {
-                return <li className="table-tennis-item-result">{award}</li>;
+                return <li key={award} className="table-tennis-item-result">{award}</li>;
             })}
             </ul>
           </article>

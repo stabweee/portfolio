@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 
-const GRID_SPACING = 10;
-const MIN_DOT_RADIUS = 0.5; /** original: 0.9 */
-const MAX_DOT_RADIUS = 1.5; /** original: 1.9 */
+const GRID_SPACING = 100;
+const MIN_DOT_RADIUS = 1.5; /** original: 0.9 */
+const MAX_DOT_RADIUS = 2.5; /** original: 1.9 */
 const TWO_PI = Math.PI * 2;
 
 function clamp(value, min, max) {
