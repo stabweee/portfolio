@@ -328,6 +328,32 @@ body {
   gap: 0.9rem;
 }
 
+.projects-detail--has-thanks {
+  padding-bottom: clamp(6rem, 12vh, 8rem);
+}
+
+.projects-thanks {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(0.75rem, 2vh, 1.5rem);
+  transform: translateX(-50%);
+  width: min(56rem, calc(100vw - 2rem));
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(223, 206, 159, 0.28);
+  border-radius: 1rem;
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  z-index: 4;
+}
+
+.projects-thanks p {
+  margin: 0;
+  color: rgba(232, 220, 196, 0.9);
+  font-size: clamp(0.84rem, 0.95vw, 0.96rem);
+  line-height: 1.5;
+}
+
 .projects-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -573,6 +599,15 @@ body {
   .contacts-grid,
   .projects-detail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .projects-detail--has-thanks {
+    padding-bottom: 6.8rem;
+  }
+
+  .projects-thanks {
+    width: calc(100vw - 1.5rem);
+    bottom: 0.75rem;
   }
 
   .projects-panel::after,

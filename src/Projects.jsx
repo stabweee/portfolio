@@ -13,6 +13,7 @@ export const projectData = [
       'A Markov analysis of USA Table Tennis (USATT) ratings.',
     tools: ['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn'],
     link: USATTMarkovAnalysis,
+    thanks: 'Thanks to Dr. Michael Fu for his guidance through this project.',
   },
   {
     slug: 'usatt-rating-analysis',
@@ -22,6 +23,7 @@ export const projectData = [
       'The collection and analysis of USA Table Tennis (USATT) player demographics and tournament history data.',
     tools: ['Python', 'NumPy', 'Pandas', 'Matplotlib', "Seaborn", "SciPy", "Scikit-learn", "BeautifulSoup", "Selenium"],
     link: "https://github.com/stabweee/usatt_analysis",
+    thanks: 'Thanks to Gregory Mascialino for his guidance through this project.',
   },
   {
     slug: 'neural-network-from-scratch',
@@ -69,6 +71,7 @@ export default function Projects() {
 export function ProjectPage() {
   const { slug } = useParams();
   const project = projectData.find((item) => item.slug === slug);
+  const hasThanks = Boolean(project?.thanks);
 
   if (!project) {
     return (
@@ -86,7 +89,10 @@ export function ProjectPage() {
   }
 
   return (
-    <section className="projects-panel projects-detail" aria-label={project.title}>
+    <section
+      className={`projects-panel projects-detail${hasThanks ? ' projects-detail--has-thanks' : ''}`}
+      aria-label={project.title}
+    >
     <Link to="/projects" className="projects-eyebrow">
         <IoMdArrowRoundBack size={24} />
         Projects
@@ -107,6 +113,12 @@ export function ProjectPage() {
           </article>
         </a>
       </div>
+
+      {hasThanks && (
+        <section className="projects-thanks" aria-label="Project acknowledgment">
+          <p>{project.thanks}</p>
+        </section>
+      )}
     </section>
   );
 }
