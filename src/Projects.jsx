@@ -10,10 +10,18 @@ export const projectData = [
     title: 'USATT Markov Analysis',
     tag: 'Stochastic Modeling',
     summary:
-      'A Markov analysis of USA Table Tennis (USATT) ratings.',
+      'A Markov analysis of USA Table Tennis ratings.',
     tools: ['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn'],
     link: USATTMarkovAnalysis,
-    thanks: 'Thanks to Dr. Michael Fu for his guidance through this project.',
+  },
+  {
+    slug: 'cuedin',
+    title: 'CuedIn',
+    tag: 'AI, Machine Learning',
+    summary:
+      'A real-time conversation companion that helps neurodivergent people catch the hints that words alone miss.',
+    tools: ['Silero VAD', 'faster-whisper', 'EMO-AffectNet', 'Apple Vision Framework'],
+    link: "https://devpost.com/software/quedin?ref_content=user-portfolio&ref_feature=in_progress",
   },
   {
     slug: 'usatt-rating-analysis',
@@ -23,7 +31,6 @@ export const projectData = [
       'The collection and analysis of USA Table Tennis (USATT) player demographics and tournament history data.',
     tools: ['Python', 'NumPy', 'Pandas', 'Matplotlib', "Seaborn", "SciPy", "Scikit-learn", "BeautifulSoup", "Selenium"],
     link: "https://github.com/stabweee/usatt_analysis",
-    thanks: 'Thanks to Gregory Mascialino for his guidance through this project.',
   },
   {
     slug: 'neural-network-from-scratch',
@@ -71,7 +78,6 @@ export default function Projects() {
 export function ProjectPage() {
   const { slug } = useParams();
   const project = projectData.find((item) => item.slug === slug);
-  const hasThanks = Boolean(project?.thanks);
 
   if (!project) {
     return (
@@ -90,14 +96,14 @@ export function ProjectPage() {
 
   return (
     <section
-      className={`projects-panel projects-detail${hasThanks ? ' projects-detail--has-thanks' : ''}`}
+      className="projects-panel projects-detail"
       aria-label={project.title}
     >
     <Link to="/projects" className="projects-eyebrow">
         <IoMdArrowRoundBack size={24} />
         Projects
     </Link>
-      <h2 className="projects-title">{project.title}</h2>
+      <p className="projects-title">{project.title}</p>
       <p className="projects-meta">Tag: {project.tag}</p>
       <p className="projects-intro">{project.summary}</p>
 
@@ -113,12 +119,6 @@ export function ProjectPage() {
           </article>
         </a>
       </div>
-
-      {hasThanks && (
-        <section className="projects-thanks" aria-label="Project acknowledgment">
-          <p>{project.thanks}</p>
-        </section>
-      )}
     </section>
   );
 }

@@ -5,9 +5,9 @@ import './App.css';
 const contacts = [
   {
     label: 'Gmail',
-    href: 'mailto:stanleyhsu2008@gmail.com',
+    href: 'mailto:swshsu1@gmail.com',
     icon: CiMail,
-    detail: 'stanleyhsu2008@gmail.com',
+    detail: 'swshsu1@gmail.com',
   },
   {
     label: 'GitHub',
